@@ -90,15 +90,24 @@
 </footer>
 
 <script>
-  // IMPORTANTE: este formulario todavía no envía el mail de verdad.
-  // Hay que conectarlo a un servicio gratuito (Web3Forms o Formspree) — ver instrucciones del chat.
   const form = document.getElementById('commission-form');
   const status = document.getElementById('form-status');
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const size = document.getElementById('size').value;
+    const palette = document.getElementById('palette').value;
+    const message = document.getElementById('message').value;
+
+    const body = `Nombre: ${name}\nEmail: ${email}\nTamaño deseado: ${size || '-'}\nPaleta de colores: ${palette || '-'}\n\nIdea:\n${message}`;
+    const subject = `Encargo de cuadro — ${name}`;
+
+    window.location.href = `mailto:mirandavirzipantano@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     status.style.display = 'block';
-    status.textContent = 'Formulario de prueba: todavía falta conectar el envío de mail real (ver instrucciones).';
-    status.style.color = '#e2402c';
+    status.textContent = 'Se abrió tu programa de mail con el pedido completo — solo hace falta que lo envíes.';
+    status.style.color = '#1a1710';
   });
 </script>
 <div class="cart-overlay" id="cart-overlay"></div>

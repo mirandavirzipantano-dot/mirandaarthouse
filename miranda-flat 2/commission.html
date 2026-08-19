@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commission a Painting — miranda art house</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="index.html" class="logo">miranda art house<span class="dot">.</span></a>
+    <nav class="navlinks">
+      <a href="index.html">inicio</a>
+      <a href="animals.html">animals</a>
+      <a href="seasons.html">seasons</a>
+      <a href="landscapes.html">landscapes</a>
+      <a href="portraits.html">portraits</a>
+      <a href="commission.html" class="active">commission a painting</a>
+    </nav>
+    <button class="cart-btn" id="cart-toggle" aria-label="Ver carrito">🛒<span class="cart-count" id="cart-count">0</span></button>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>animals</span><span class="dot">·</span><span>seasons</span><span class="dot">·</span><span>landscapes</span><span class="dot">·</span><span>portraits</span><span class="dot">·</span><span>commission a painting</span><span class="dot">·</span>
+      <span>animals</span><span class="dot">·</span><span>seasons</span><span class="dot">·</span><span>landscapes</span><span class="dot">·</span><span>portraits</span><span class="dot">·</span><span>commission a painting</span><span class="dot">·</span>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">un cuadro pensado para vos</span>
+    <h1>commission a painting</h1>
+  </div>
+</section>
+
+<section class="wrap commission-wrap">
+  <div class="commission-copy">
+    <h2>me encantaría crear algo único para vos.</h2>
+    <p>Contame tu idea: puede ser un retrato, un paisaje, un lugar con significado o algo completamente distinto. Cuanto más detalle me des, mejor puedo empezar a imaginarlo.</p>
+    <ul>
+      <li>Tamaño aproximado que estás buscando</li>
+      <li>Paleta de colores que preferís</li>
+      <li>Fotos o referencias de inspiración, si tenés</li>
+    </ul>
+    <p>Te respondo por mail para coordinar los detalles y el precio final.</p>
+  </div>
+
+  <form class="commission" id="commission-form">
+    <div class="field">
+      <label for="name">Nombre *</label>
+      <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+    </div>
+    <div class="field">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="size">Tamaño deseado</label>
+        <input type="text" id="size" name="size" placeholder="Ej: 40x50 cm">
+      </div>
+      <div class="field">
+        <label for="palette">Paleta de colores</label>
+        <input type="text" id="palette" name="palette" placeholder="Ej: tonos cálidos">
+      </div>
+    </div>
+    <div class="field">
+      <label for="message">Contame tu idea *</label>
+      <textarea id="message" name="message" placeholder="Descríbime qué te gustaría: un retrato, un paisaje, un lugar especial, una mascota..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">enviar</button>
+    <p class="form-note">Al enviar este formulario, tu mensaje llega directamente a mirandavirzipantano@gmail.com.</p>
+    <p class="form-status" id="form-status"></p>
+  </form>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-row">
+      <a href="index.html" class="logo">miranda art house<span class="dot">.</span></a>
+      <div class="foot-links">
+        <a href="mailto:mirandavirzipantano@gmail.com">mirandavirzipantano@gmail.com</a>
+      </div>
+    </div>
+    <p class="foot-copy">© 2026 miranda art house. Todos los cuadros son piezas originales.</p>
+  </div>
+</footer>
+
+<script>
+  // IMPORTANTE: este formulario todavía no envía el mail de verdad.
+  // Hay que conectarlo a un servicio gratuito (Web3Forms o Formspree) — ver instrucciones del chat.
+  const form = document.getElementById('commission-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.style.display = 'block';
+    status.textContent = 'Formulario de prueba: todavía falta conectar el envío de mail real (ver instrucciones).';
+    status.style.color = '#e2402c';
+  });
+</script>
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <h3>tu carrito</h3>
+    <button class="cart-close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span>total</span><span id="cart-total">$ 0</span></div>
+    <button class="btn btn-primary cart-checkout" id="cart-checkout" style="width:100%; justify-content:center;">finalizar pedido</button>
+    <p class="cart-note">Coordinamos el pago (transferencia o Mercado Pago) y el envío por mail.</p>
+  </div>
+</aside>
+<script src="cart.js"></script>
+
+</body>
+</html>
